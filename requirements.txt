@@ -1,0 +1,11 @@
+amqtt==0.11.3
+paho-mqtt==2.1.0
+fastapi==0.129.2
+uvicorn==0.41.0
+mcp==1.30.0
+httpx==0.28.1
+pypdf==6.21.4
+onnxruntime==1.24.4
+numpy>=1.26,<2.5
+tokenizers==0.22.2
+huggingface-hub==0.35.3

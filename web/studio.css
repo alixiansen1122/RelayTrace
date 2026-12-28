@@ -1,0 +1,349 @@
+.buttons {
+  flex-wrap: wrap;
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.studio-grid,
+#results {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+#results {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+.pad,
+.transport {
+  padding: 22px;
+}
+.transport,
+.compare {
+  margin-bottom: 20px;
+}
+.transport .row,
+.snap,
+.flow,
+.checks label {
+  overflow-wrap: anywhere;
+}
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  justify-content: space-between;
+  margin: 22px 0 16px;
+}
+.flow div {
+  padding: 16px 20px;
+  background: #f4f7fd;
+  flex: 1;
+  border-radius: 10px;
+}
+.flow span,
+.flow div b,
+.snap small {
+  display: block;
+}
+.flow span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.flow b {
+  font: 600 20px var(--mono);
+  color: var(--blue);
+  margin-top: 7px;
+}
+.flow > b {
+  color: #98aace;
+}
+progress {
+  width: 100%;
+  height: 7px;
+  display: block;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  appearance: none;
+  background: #eaf0fc;
+}
+progress::-webkit-progress-bar {
+  background: #eaf0fc;
+}
+progress::-webkit-progress-value {
+  background: var(--tone, var(--blue));
+}
+progress::-moz-progress-bar {
+  background: var(--tone, var(--blue));
+}
+#liveSessions,
+#feed {
+  max-height: 451px;
+  overflow: auto;
+  margin-top: 15px;
+}
+#liveSessions > div,
+#feed > div {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+#feed > div {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+#feed > div:first-child code {
+  color: var(--blue);
+  font-weight: bold;
+}
+#feed small {
+  font: 12px var(--mono);
+}
+#live select,
+.compare select,
+#query,
+#snapshotName {
+  padding: 9px 12px;
+  min-width: 0;
+}
+#query {
+  width: min(290px, 65vw);
+}
+#results h3 {
+  font-size: 17px;
+  margin: 12px 0 8px;
+}
+#results p {
+  font-size: 14px;
+}
+ol {
+  color: #435673;
+  padding-left: 20px;
+  margin-bottom: 0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+#snapshotName {
+  width: 100%;
+}
+.empty h2 {
+  justify-content: center;
+}
+.empty p {
+  margin: 10px auto 16px;
+}
+.snap {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr auto;
+  gap: 25px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+}
+#snapshots {
+  margin-top: 18px;
+}
+.legend,
+.segments {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.segments {
+  gap: 3px;
+  margin: 8px 0 6px;
+  flex-wrap: nowrap;
+}
+.segments progress {
+  width: 0;
+  flex-basis: 0;
+  border-radius: 3px;
+}
+.snap b {
+  font-size: 14px;
+}
+.compare select {
+  max-width: min(235px, 32vw);
+}
+#delta p {
+  margin-top: 12px;
+}
+#delta .table-wrap {
+  max-height: 290px;
+}
+#audit {
+  width: min(810px, 96vw);
+  max-height: 92vh;
+  padding: 24px;
+}
+#audit[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#audit h3 {
+  margin: 14px 0 5px;
+}
+#audit p {
+  font-size: 14px;
+  margin: 4px 0;
+}
+#audit .panel {
+  margin-top: 10px;
+}
+#agentBody {
+  overflow: auto;
+  padding: 0 6px 5px 0;
+  overscroll-behavior: contain;
+}
+#agentBody details {
+  margin: 14px 0 0;
+  color: var(--blue);
+}
+#agentBody article {
+  color: var(--ink);
+}
+.agent-controls {
+  padding: 12px 0 16px;
+}
+.insight {
+  border: 1px solid #d7e4ff;
+  background: #f2f6ff;
+  border-radius: 12px;
+  padding: 16px;
+}
+.insight small {
+  color: var(--blue);
+  font-weight: bold;
+}
+#audit .insight h3 {
+  margin: 6px 0;
+}
+.checks {
+  margin: 10px 0;
+  font-size: 13px;
+}
+.checks label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 8px;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+.checks label:has(:checked) {
+  color: #719287;
+}
+.checks code {
+  flex: none;
+  line-height: 1.55;
+}
+input[type="checkbox"] {
+  accent-color: var(--blue);
+}
+.foot {
+  margin-top: 14px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 1000px) {
+  header .row {
+    gap: 20px;
+  }
+  nav {
+    gap: 14px;
+  }
+  .local {
+    display: none;
+  }
+  .flow {
+    gap: 8px;
+  }
+  .flow div {
+    padding: 14px 10px;
+  }
+  .flow b {
+    font-size: 16px;
+  }
+  .compare > .row,
+  .heading {
+    align-items: start;
+    flex-direction: column;
+  }
+  .studio-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 730px) {
+  header .row {
+    height: auto;
+    display: block;
+  }
+  .logo {
+    padding: 12px 0 5px;
+  }
+  nav {
+    justify-content: space-between;
+    gap: 1px;
+    height: 45px;
+  }
+  nav button {
+    font-size: 12px;
+    padding: 0 1px;
+  }
+  .buttons {
+    gap: 6px;
+  }
+  .buttons button {
+    padding: 8px 9px;
+    font-size: 12px;
+  }
+  .studio-grid,
+  #results,
+  .snap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .snap {
+    gap: 8px;
+  }
+  .transport,
+  .pad,
+  #audit {
+    padding: 15px;
+  }
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flow > b {
+    display: none;
+  }
+  #feed > div {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  #history .row,
+  .agent-controls,
+  .foot {
+    flex-wrap: wrap;
+  }
+  .legend .pill {
+    padding: 4px 6px;
+  }
+  .compare select {
+    max-width: 37vw;
+  }
+  #query {
+    width: 60vw;
+  }
+  #caseName {
+    overflow-wrap: anywhere;
+  }
+}
+
+#agentBody .insight h3 {
+  margin-top: 5px;
+}

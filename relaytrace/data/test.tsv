@@ -1,0 +1,32 @@
+ack	已经是新版本了，可是没有收到 ACK
+ack	升级后云端还是显示正在升级中
+ack	设备侧一切正常，就是没上报
+ack	控制台的结果一直是空白
+download	隧道里断网后频繁拉包超时
+download	下载一直在重试怎么处理
+download	升级文件只收了一半就不动了
+download	网断了又连上，下载进度从头开始
+rollback	新版本启动一分钟之后回滚
+rollback	重启又恢复到老版本了
+rollback	新的镜像拉起后切回了原分区
+rollback	看门狗动作后程序跳回之前的槽位
+verify	文件完整性检查未通过
+verify	提示升级文件损坏能重新拉取吗
+verify	设备报了 VERIFY_FAIL 后停止
+verify	新包的摘要和本地算出来的不同
+version	下发 2.4 启动却是 2.3，版本不一致
+version	固件号和目标值对不上
+version	拿错镜像，启动的是其他产品线的版本
+version	当前运行版本不符合预期
+conflict	同一个序号既是启动又是确认
+conflict	事件顺序不对，先收到了 ACK
+conflict	升级日志出现了相互矛盾的记录
+conflict	一轮里面有两条不同的结束状态
+unknown	设备的定位轨迹在哪里看
+unknown	帮忙开通后台账号
+unknown	平台订阅费用要多少
+unknown	如何拆开外壳换电池
+unknown	怎么查看历史订单
+unknown	设备信号强度单位是什么
+unknown	发一份售后维修报价
+unknown	请确认明天是否发货

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RelayTrace · OTA 诊断台</title>
+
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+    <link rel="stylesheet" href="/studio.css" />
+    <script defer src="/studio.js"></script>
+    <link rel="stylesheet" href="/ui/console.css" />
+    <script defer src="/ui/console.js"></script>
+  </head>
+  <body>
+    <div id="shell"></div>
+    <header hidden>
+      <div class="wrap row">
+        <div class="logo">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#2856e5" />
+            <path d="M7 13l11-6 11 6-11 6z" fill="white" />
+            <path
+              d="M7 18l11 6 11-6M7 23l11 6 11-6"
+              fill="none"
+              stroke="#c1dcff"
+              stroke-width="2.4"
+              stroke-linejoin="round"
+            /></svg
+          >RelayTrace
+        </div>
+        <nav>
+          <button id="home" class="active">诊断工作台</button
+          ><button id="liveTab">实时设备</button
+          ><button id="historyTab">历史分析</button
+          ><button id="booksTab">故障手册</button
+          ><button id="metrics">模型评测</button>
+        </nav>
+        <div class="local"><i></i><span id="runtime">本地运行</span></div>
+      </div>
+    </header>
+    <main id="legacy" class="wrap" hidden>
+      <section id="workspace">
+        <div class="heading row">
+          <div>
+            <h1>OTA 升级诊断</h1>
+            <p id="source"></p>
+          </div>
+          <div class="buttons">
+            <button id="reset" hidden>恢复样例</button
+            ><button id="import" data-icon="upload">导入日志</button
+            ><button id="save">保存快照</button
+            ><button id="newTicket">建工单</button
+            ><button id="export" data-icon="file">导出工单</button
+            ><button class="primary" id="agent" data-icon="star">
+              智能排障
+            </button>
+          </div>
+        </div>
+        <div id="stats"></div>
+        <div id="layout">
+          <section class="panel list">
+            <div class="row section-title">
+              <h2>升级会话</h2>
+              <span id="listcount" class="sub"></span>
+            </div>
+            <div class="controls">
+              <label class="search"
+                ><span id="search-icon"></span
+                ><input
+                  id="search"
+                  placeholder="查找设备或轮次"
+                  aria-label="查找设备或轮次"
+                  maxlength="40"
+              /></label>
+              <select id="filter" aria-label="会话状态">
+                <option value="">全部</option>
+                <option value="ok">已确认</option>
+                <option value="waiting">待确认</option>
+                <option value="failed">已失败</option>
+                <option value="review">需复核</option>
+              </select>
+            </div>
+            <div id="sessions"></div>
+          </section>
+          <section class="panel detail" id="detail"></section>
+          <aside>
+            <section class="panel" id="diagnosis"></section>
+            <section class="panel" id="ticket">
+              <div class="section-title row">
+                <h2><span id="star"></span>工单意图识别</h2>
+                <span class="model">本地 kNN</span>
+              </div>
+              <form id="ask">
+                <textarea
+                  aria-label="工单描述"
+                  id="question"
+                  maxlength="240"
+                  rows="2"
+                  required
+                ></textarea>
+                <button class="tint" data-icon="arrow">匹配工单</button>
+              </form>
+              <div id="answer" aria-live="polite"></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+      <section id="live" hidden>
+        <div class="heading row">
+          <div>
+            <h1>实时设备</h1>
+            <p>本机 MQTT 3.1.1 · QoS 1 · 仅接收模拟事件</p>
+          </div>
+          <div class="buttons">
+            <select id="scenario" aria-label="模拟场景">
+              <option value="fleet">多设备并发事件</option>
+              <option value="late">平台延迟确认</option>
+              <option value="conflict">同序号冲突</option>
+            </select>
+            <select id="speed" aria-label="每条间隔">
+              <option value="0.45">正常速度</option>
+              <option value="0.08">快速演示</option>
+              <option value="1.2">慢速讲解</option>
+            </select>
+            <button id="start" class="primary">启动模拟</button
+            ><button id="halt" hidden>停止模拟</button>
+          </div>
+        </div>
+        <div class="panel transport">
+          <div class="row">
+            <h2 id="phase">准备就绪</h2>
+            <span class="sub" id="transportInfo"></span>
+          </div>
+          <div class="flow">
+            <div><span>模拟发布端</span><b id="sent">0</b></div>
+            <b>→</b>
+            <div><span>本机消息代理</span><b id="broker">MQTT</b></div>
+            <b>→</b>
+            <div><span>订阅端收到</span><b id="received">0</b></div>
+            <b>→</b>
+            <div><span>还原会话</span><b id="restored">0</b></div>
+          </div>
+          <progress id="progress" value="0" max="1"></progress>
+        </div>
+        <div class="studio-grid">
+          <section class="panel pad">
+            <div class="row">
+              <h2>消息流</h2>
+              <span class="sub">最新消息在前 · 本地接收时间</span>
+            </div>
+            <div id="feed"></div>
+          </section>
+          <section class="panel pad">
+            <div class="row">
+              <h2>会话状态</h2>
+              <button id="freeze" class="tint" disabled>载入诊断台</button>
+            </div>
+            <div id="liveSessions"></div>
+          </section>
+        </div>
+      </section>
+      <section id="history" hidden></section>
+      <section id="books" hidden>
+        <div class="heading row">
+          <div>
+            <h1>故障手册</h1>
+            <p>本地检索 · 与排障助手共用同一份知识库</p>
+          </div>
+          <form id="lookup" class="buttons">
+            <input
+              type="search"
+              id="query"
+              maxlength="240"
+              placeholder="输入现象或事件，例如 ACK"
+              aria-label="手册关键词"
+            /><button class="primary">检索手册</button>
+          </form>
+        </div>
+        <div id="results"></div>
+      </section>
+      <section id="evaluation" hidden></section>
+      <footer>
+        RelayTrace　/　v1.5.0　 ·　 Python 本地分析　 ·　
+        快照、工单和导入文档存于本机
+      </footer>
+    </main>
+    <dialog id="saveDlg">
+      <form id="saveForm">
+        <div class="row">
+          <h2>保存当前批次</h2>
+          <button type="button" data-close="saveDlg">关闭</button>
+        </div>
+        <p>
+          完整日志（含注释）和分析摘要将写入本机 SQLite。请先去掉设备隐私信息。
+        </p>
+        <input
+          id="snapshotName"
+          maxlength="48"
+          required
+          aria-label="快照名称"
+        />
+        <p class="bad" id="saveError"></p>
+        <button class="primary">保存到历史</button>
+      </form>
+    </dialog>
+    <dialog id="audit">
+      <div class="row">
+        <h2>智能排障 <small id="caseName"></small></h2>
+        <button data-close="audit">关闭</button>
+      </div>
+      <div class="row agent-controls">
+        <label
+          ><input type="checkbox" id="useModel" /> 让本地模型选择下一步</label
+        ><small id="agentMode"></small>
+      </div>
+      <div id="agentBody" aria-live="polite"></div>
+      <div class="row foot">
+        <span id="agentStatus" class="sub"></span>
+        <div class="buttons">
+          <button id="again">重新规划</button
+          ><button class="primary" id="report">下载支持报告</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="modal">
+      <form id="load">
+        <div class="row">
+          <h2>导入升级日志</h2>
+          <button type="button" id="close" aria-label="关闭">✕</button>
+        </div>
+        <p>
+          每行填写设备、轮次、序号、事件。START、BOOT 和 ACK
+          必须附带版本。仅使用脱敏日志。
+        </p>
+        <input type="file" id="file" accept=".log,.txt" />
+        <textarea
+          rows="9"
+          required
+          id="raw"
+          aria-label="日志文本"
+          placeholder="A1 R1 1 START 1.0&#10;A1 R1 2 BOOT 1.0&#10;A1 R1 3 ACK 1.0"
+        ></textarea>
+        <small
+          >其他事件　DOWNLOAD / RETRY / TIMEOUT / VERIFY_OK / VERIFY_FAIL /
+          ROLLBACK<br />UTF-8，最多 256 KiB、3000
+          条。可在末尾追加记录，再次分析。</small
+        >
+        <p id="input-error" role="alert"></p>
+        <button class="primary">分析日志</button>
+      </form>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+  </body>
+</html>

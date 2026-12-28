@@ -1,0 +1,16 @@
+services:
+  relaytrace:
+    build:
+      context: .
+      args:
+        WITH_LLM: "1"
+    platform: linux/amd64
+    environment:
+      RELAY_MODEL: /models/assistant.gguf
+    volumes:
+      - type: bind
+        source: ${RELAY_MODEL:?Set RELAY_MODEL to the absolute path of your GGUF file}
+        target: /models/assistant.gguf
+        read_only: true
+        bind:
+          create_host_path: false

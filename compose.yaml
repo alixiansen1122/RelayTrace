@@ -1,0 +1,15 @@
+services:
+  relaytrace:
+    build: .
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - archive:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  archive:

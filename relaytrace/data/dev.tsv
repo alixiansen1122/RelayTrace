@@ -1,0 +1,32 @@
+ack	板子升级好了但后台还在升级中
+ack	新固件跑起来了却没看到确认包
+ack	设备上报成功，平台状态没变
+ack	管理端为什么还没刷新
+download	进度停在四成，重复下载超时
+download	拉包失败后不断重试
+download	OTA 传输断了要续传
+download	下载一直卡在 75%
+rollback	开机两秒又切回老分区
+rollback	为什么会自动回滚到上一个版本
+rollback	新系统跑了一会又退回原来的系统
+rollback	升级完毕重启又变回去了
+verify	包下载好了但校验报错
+verify	校验值和清单对不上
+verify	升级包提示已损坏
+verify	验包没过能继续吗
+version	刷好的版本号和目标不同
+version	首次开机就跑错了版本
+version	下发的是新包，启动的还是旧版
+version	运行镜像并非预期
+conflict	一条序号下面有两种事件
+conflict	升级成功和失败同时出现
+conflict	日志里确认事件比开机更早
+conflict	两份日志的结论彼此矛盾
+unknown	今天西安的天气如何
+unknown	请导出发票
+unknown	设备价格是多少
+unknown	更换手机号码
+unknown	怎么查询流量套餐
+unknown	帮我重置后台登录密码
+unknown	怎样更新平台上的联系方式
+unknown	hello world
